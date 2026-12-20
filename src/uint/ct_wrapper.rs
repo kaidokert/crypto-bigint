@@ -9,8 +9,8 @@ use const_num_traits::ops::byte_slice::ByteSliceError;
 use const_num_traits::ops::overflowing::{OverflowingAdd, OverflowingMul};
 use const_num_traits::ops::wrapping::{WrappingAdd, WrappingMul, WrappingSub};
 use const_num_traits::{
-    BorrowingSub, CarryingMul, ConstOne, ConstZero, CtIsZero, FromByteSlice, HasPersonality,
-    Parity, PrimBits, ToBytes,
+    BorrowingSub, CarryingMul, ConstOne, ConstZero, CtIsZero, CtParity, FromByteSlice,
+    HasPersonality, Parity, PrimBits, ToBytes,
 };
 use modmath_cios::CiosRowOps;
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq, ConstantTimeGreater};
@@ -383,5 +383,15 @@ impl<U: ConstantTimeEq + ConstantTimeGreater> subtle::ConstantTimeLess for Ct<U>
 impl<U: CtIsZero> CtIsZero for Ct<U> {
     fn ct_is_zero(&self) -> Choice {
         self.0.ct_is_zero()
+    }
+}
+
+impl<U: CtParity> CtParity for Ct<U> {
+    fn ct_is_odd(&self) -> Choice {
+        self.0.ct_is_odd()
+    }
+
+    fn ct_is_even(&self) -> Choice {
+        self.0.ct_is_even()
     }
 }

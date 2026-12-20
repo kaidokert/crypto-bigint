@@ -545,3 +545,14 @@ impl<const LIMBS: usize> const_num_traits::ops::ct::CtIsZero for Uint<LIMBS> {
         self.ct_eq(&Self::ZERO)
     }
 }
+
+#[cfg(feature = "subtle")]
+impl<const LIMBS: usize> const_num_traits::ops::ct::CtParity for Uint<LIMBS> {
+    fn ct_is_odd(&self) -> subtle::Choice {
+        subtle::Choice::from(u8::from(const_num_traits::Parity::is_odd(*self)))
+    }
+
+    fn ct_is_even(&self) -> subtle::Choice {
+        !self.ct_is_odd()
+    }
+}
